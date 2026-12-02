@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class X Results - SNBP High School</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background-color: pink; /* Light blue background color */
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: linear-gradient(135deg, #4a90e2 0%, #0033a0 100%);
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5em;
+}
+
+h2 {
+  margin: 0;
+  font-weight: normal;
+}
+
+#input-section, #result-section {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border: 2px solid #4a90e2; /* Blue border for better visibility */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#result-form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin: 10px 0 5px;
+}
+
+input[type="text"], input[type="number"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px;
+  background-color: #0033a0;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #002080;
+}
+
+#results-container {
+  margin-top: 20px;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  border-radius: 4px;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.result-item:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.result-item:hover {
+  background-color: #e1e1e1;
+  transform: scale(1.02);
+}
+body {
+  font-family: Arial, sans-serif;
+  background-color: #e8f0f2; /* Light blue background color */
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: linear-gradient(135deg, #4a90e2 0%, #0033a0 100%);
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5em;
+}
+
+h2 {
+  margin: 0;
+  font-weight: normal;
+}
+
+#input-section, #result-section {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border: 2px solid #4a90e2; /* Blue border for better visibility */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#result-form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin: 10px 0 5px;
+}
+
+input[type="text"], input[type="number"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px;
+  background-color: #0033a0;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #002080;
+}
+
+#results-container {
+  margin-top: 20px;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  border-radius: 4px;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.result-item:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.result-item:hover {
+  background-color: #e1e1e1;
+  transform: scale(1.02);
+}
+
+  </style>
+</head>
+<body>
+    <header>
+        <h1>Grade Class Results</h1>
+        <h2>SNBP High School</h2>
+    </header>
+  <section id="input-section">
+    <h3>Enter Student Details</h3>
+    <form id="result-form">
+      <label for="name">Student Name:</label>
+      <input type="text" id="name" name="name" required>
+      <label for="marks">Total:</label>
+      <input type="number" id="marks" name="marks" required>
+      <button type="submit">Add Result</button>
+    </form></section>
+  <section id="result-section">
+    <h3>Results</h3>
+    <div id="results-container"></div>
+  </section>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+
+        let form = document.getElementById("result-form");
+        let resultsContainer = document.getElementById("results-container");
+
+        // function to load results from local storage
+        function loadResults(){
+            let results = JSON.parse(localStorage.getItem('results')) || [];
+
+            resultsContainer.innerHTML = "";
+            for(let i = 0 ; i < results.length ; i++){
+                const div = document.createElement("div");
+                div.className = "result-item";
+                div.innerHTML = `
+                    <span><b>${results[i].name}</b></span>
+                    <span>${results[i].marks}</span>
+                `;
+                resultsContainer.appendChild(div);
+            }
+        }
+        loadresults();
+
+        // Form submission
+        form.addEventListener("submit", function(e){
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let marks = document.getElementById("marks").value;
+
+            if(name === "" || marks === ""){
+                alert("Please enter both name and marks");
+                return;
+            }
+
+            let results = JSON.parse(localStorage.getItem("results")) || [];
+            result.push({
+                name:name, marks:marks
+            });
+
+            localStorage.setItem("results", JSON.stringify(results));
+
+            loadResults();
+            form.reset()
+        })
+    })
+  </script>
+</body>
+</html>
